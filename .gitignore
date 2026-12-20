@@ -1,0 +1,30 @@
+# Build outputs and packaged T8K1 images
+/out/
+out/
+Build/
+
+# Local Python virtualenv
+/.venv-uefi/
+
+# Upstream / reference repositories (cloned locally alongside this repo)
+/Mu-Silicium/
+/bnuuyloader-t810/
+/omarchy-tab-s2-t810/
+/Carbon-Hypervisor/
+/Guides/
+
+# Logs, caches, and generated binaries
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.img
+*.bin
+*.fd
+*.efi
+*.pdb
+*.map
+*.zip
+
+# Editor / OS metadata
+.DS_Store

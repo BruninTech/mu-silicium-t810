@@ -1,0 +1,38 @@
+#include <Library/PcdLib.h>
+
+#include <IndustryStandard/Acpi.h>
+
+//
+// GTDT Table (Exynos 5433 / S5E5433)
+// WARNING: Hardware testing is required to confirm whether CNTPCT_EL0 ticks
+// after MCT is started; S-Boot leaves CNTFRQ_EL0 == 0 and CNTPCT_EL0 stopped.
+//
+EFI_ACPI_6_6_GENERIC_TIMER_DESCRIPTION_TABLE GtdtTable = {
+  .Header = {
+    .Signature                   = EFI_ACPI_6_6_GENERIC_TIMER_DESCRIPTION_TABLE_SIGNATURE,
+    .Length                      = sizeof (EFI_ACPI_6_6_GENERIC_TIMER_DESCRIPTION_TABLE),
+    .Revision                    = EFI_ACPI_6_6_GENERIC_TIMER_DESCRIPTION_TABLE_REVISION,
+    .OemId                       = {'S', 'A', 'M', 'S', 'U', 'N'},
+    .OemTableId                  = FixedPcdGet64 (PcdAcpiDefaultOemTableId),
+    .OemRevision                 = FixedPcdGet32 (PcdAcpiDefaultOemRevision),
+    .CreatorId                   = FixedPcdGet32 (PcdAcpiDefaultCreatorId),
+    .CreatorRevision             = FixedPcdGet32 (PcdAcpiDefaultCreatorRevision)
+  },
+
+  .CntControlBasePhysicalAddress = MAX_UINT64,
+  .CntReadBasePhysicalAddress    = MAX_UINT64,
+
+  .SecurePL1TimerGSIV            = FixedPcdGet32 (PcdArmArchTimerSecIntrNum),
+  .SecurePL1TimerFlags           = EFI_ACPI_6_6_GTDT_TIMER_FLAG_TIMER_INTERRUPT_POLARITY | EFI_ACPI_6_6_GTDT_TIMER_FLAG_ALWAYS_ON_CAPABILITY,
+
+  .NonSecurePL1TimerGSIV         = FixedPcdGet32 (PcdArmArchTimerIntrNum),
+  .NonSecurePL1TimerFlags        = EFI_ACPI_6_6_GTDT_TIMER_FLAG_TIMER_INTERRUPT_POLARITY | EFI_ACPI_6_6_GTDT_TIMER_FLAG_ALWAYS_ON_CAPABILITY,
+
+  .VirtualTimerGSIV              = FixedPcdGet32 (PcdArmArchTimerVirtIntrNum),
+  .VirtualTimerFlags             = EFI_ACPI_6_6_GTDT_TIMER_FLAG_TIMER_INTERRUPT_POLARITY | EFI_ACPI_6_6_GTDT_TIMER_FLAG_ALWAYS_ON_CAPABILITY,
+
+  .NonSecurePL2TimerGSIV         = FixedPcdGet32 (PcdArmArchTimerHypIntrNum),
+  .NonSecurePL2TimerFlags        = EFI_ACPI_6_6_GTDT_TIMER_FLAG_TIMER_INTERRUPT_POLARITY | EFI_ACPI_6_6_GTDT_TIMER_FLAG_ALWAYS_ON_CAPABILITY
+};
+
+VOID *ReferenceAcpiTable = (VOID *)&GtdtTable;

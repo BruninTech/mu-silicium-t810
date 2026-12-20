@@ -1,0 +1,155 @@
+#include <Library/PcdLib.h>
+
+#include <IndustryStandard/Acpi.h>
+
+//
+// MADT Table Structure (Exynos 5433: 4x Cortex-A53 MPIDR 0x100..0x103 + 4x Cortex-A57 MPIDR 0x000..0x003)
+// Boot CPU is Cortex-A53 core 0 (MPIDR 0x100, PMU index 4).
+//
+typedef struct {
+  EFI_ACPI_6_6_MULTIPLE_APIC_DESCRIPTION_TABLE_HEADER MadtHeader;
+  EFI_ACPI_6_6_GIC_STRUCTURE                          GicC[8];
+  EFI_ACPI_6_6_GIC_DISTRIBUTOR_STRUCTURE              GicD;
+} EFI_ACPI_6_6_MULTIPLE_APIC_DESCRIPTION_TABLE;
+
+EFI_ACPI_6_6_MULTIPLE_APIC_DESCRIPTION_TABLE MadtTable = {
+  .MadtHeader = {
+    .Header = {
+      .Signature                     = EFI_ACPI_6_6_MULTIPLE_APIC_DESCRIPTION_TABLE_SIGNATURE,
+      .Length                        = sizeof (EFI_ACPI_6_6_MULTIPLE_APIC_DESCRIPTION_TABLE),
+      .Revision                      = EFI_ACPI_6_6_MULTIPLE_APIC_DESCRIPTION_TABLE_REVISION,
+      .OemId                         = {'S', 'A', 'M', 'S', 'U', 'N'},
+      .OemTableId                    = FixedPcdGet64 (PcdAcpiDefaultOemTableId),
+      .OemRevision                   = FixedPcdGet32 (PcdAcpiDefaultOemRevision),
+      .CreatorId                     = FixedPcdGet32 (PcdAcpiDefaultCreatorId),
+      .CreatorRevision               = FixedPcdGet32 (PcdAcpiDefaultCreatorRevision)
+    }
+  },
+
+  .GicC = {
+    // Cluster 1: 4x Cortex-A53 (boot cluster, MPIDR 0x100..0x103)
+    [0] = {
+      .Type                          = EFI_ACPI_6_6_GIC,
+      .Length                        = sizeof (EFI_ACPI_6_6_GIC_STRUCTURE),
+      .PhysicalBaseAddress           = FixedPcdGet64 (PcdGicInterruptInterfaceBase),
+      .GICV                          = FixedPcdGet64 (PcdGicInterruptInterfaceBase) + 0x4000,
+      .GICH                          = FixedPcdGet64 (PcdGicInterruptInterfaceBase) + 0x2000,
+      .Flags                         = EFI_ACPI_6_6_GIC_ENABLED,
+      .MPIDR                         = 0x100,
+      .PerformanceInterruptGsiv      = 0,
+      .VGICMaintenanceInterrupt      = 25,
+      .CPUInterfaceNumber            = 0,
+      .AcpiProcessorUid              = 0,
+      .ProcessorPowerEfficiencyClass = 0
+    },
+    [1] = {
+      .Type                          = EFI_ACPI_6_6_GIC,
+      .Length                        = sizeof (EFI_ACPI_6_6_GIC_STRUCTURE),
+      .PhysicalBaseAddress           = FixedPcdGet64 (PcdGicInterruptInterfaceBase),
+      .GICV                          = FixedPcdGet64 (PcdGicInterruptInterfaceBase) + 0x4000,
+      .GICH                          = FixedPcdGet64 (PcdGicInterruptInterfaceBase) + 0x2000,
+      .Flags                         = EFI_ACPI_6_6_GIC_ENABLED,
+      .MPIDR                         = 0x101,
+      .PerformanceInterruptGsiv      = 0,
+      .VGICMaintenanceInterrupt      = 25,
+      .CPUInterfaceNumber            = 1,
+      .AcpiProcessorUid              = 1,
+      .ProcessorPowerEfficiencyClass = 0
+    },
+    [2] = {
+      .Type                          = EFI_ACPI_6_6_GIC,
+      .Length                        = sizeof (EFI_ACPI_6_6_GIC_STRUCTURE),
+      .PhysicalBaseAddress           = FixedPcdGet64 (PcdGicInterruptInterfaceBase),
+      .GICV                          = FixedPcdGet64 (PcdGicInterruptInterfaceBase) + 0x4000,
+      .GICH                          = FixedPcdGet64 (PcdGicInterruptInterfaceBase) + 0x2000,
+      .Flags                         = EFI_ACPI_6_6_GIC_ENABLED,
+      .MPIDR                         = 0x102,
+      .PerformanceInterruptGsiv      = 0,
+      .VGICMaintenanceInterrupt      = 25,
+      .CPUInterfaceNumber            = 2,
+      .AcpiProcessorUid              = 2,
+      .ProcessorPowerEfficiencyClass = 0
+    },
+    [3] = {
+      .Type                          = EFI_ACPI_6_6_GIC,
+      .Length                        = sizeof (EFI_ACPI_6_6_GIC_STRUCTURE),
+      .PhysicalBaseAddress           = FixedPcdGet64 (PcdGicInterruptInterfaceBase),
+      .GICV                          = FixedPcdGet64 (PcdGicInterruptInterfaceBase) + 0x4000,
+      .GICH                          = FixedPcdGet64 (PcdGicInterruptInterfaceBase) + 0x2000,
+      .Flags                         = EFI_ACPI_6_6_GIC_ENABLED,
+      .MPIDR                         = 0x103,
+      .PerformanceInterruptGsiv      = 0,
+      .VGICMaintenanceInterrupt      = 25,
+      .CPUInterfaceNumber            = 3,
+      .AcpiProcessorUid              = 3,
+      .ProcessorPowerEfficiencyClass = 0
+    },
+
+    // Cluster 0: 4x Cortex-A57 (MPIDR 0x000..0x003)
+    [4] = {
+      .Type                          = EFI_ACPI_6_6_GIC,
+      .Length                        = sizeof (EFI_ACPI_6_6_GIC_STRUCTURE),
+      .PhysicalBaseAddress           = FixedPcdGet64 (PcdGicInterruptInterfaceBase),
+      .GICV                          = FixedPcdGet64 (PcdGicInterruptInterfaceBase) + 0x4000,
+      .GICH                          = FixedPcdGet64 (PcdGicInterruptInterfaceBase) + 0x2000,
+      .Flags                         = EFI_ACPI_6_6_GIC_ENABLED,
+      .MPIDR                         = 0x000,
+      .PerformanceInterruptGsiv      = 0,
+      .VGICMaintenanceInterrupt      = 25,
+      .CPUInterfaceNumber            = 4,
+      .AcpiProcessorUid              = 4,
+      .ProcessorPowerEfficiencyClass = 1
+    },
+    [5] = {
+      .Type                          = EFI_ACPI_6_6_GIC,
+      .Length                        = sizeof (EFI_ACPI_6_6_GIC_STRUCTURE),
+      .PhysicalBaseAddress           = FixedPcdGet64 (PcdGicInterruptInterfaceBase),
+      .GICV                          = FixedPcdGet64 (PcdGicInterruptInterfaceBase) + 0x4000,
+      .GICH                          = FixedPcdGet64 (PcdGicInterruptInterfaceBase) + 0x2000,
+      .Flags                         = EFI_ACPI_6_6_GIC_ENABLED,
+      .MPIDR                         = 0x001,
+      .PerformanceInterruptGsiv      = 0,
+      .VGICMaintenanceInterrupt      = 25,
+      .CPUInterfaceNumber            = 5,
+      .AcpiProcessorUid              = 5,
+      .ProcessorPowerEfficiencyClass = 1
+    },
+    [6] = {
+      .Type                          = EFI_ACPI_6_6_GIC,
+      .Length                        = sizeof (EFI_ACPI_6_6_GIC_STRUCTURE),
+      .PhysicalBaseAddress           = FixedPcdGet64 (PcdGicInterruptInterfaceBase),
+      .GICV                          = FixedPcdGet64 (PcdGicInterruptInterfaceBase) + 0x4000,
+      .GICH                          = FixedPcdGet64 (PcdGicInterruptInterfaceBase) + 0x2000,
+      .Flags                         = EFI_ACPI_6_6_GIC_ENABLED,
+      .MPIDR                         = 0x002,
+      .PerformanceInterruptGsiv      = 0,
+      .VGICMaintenanceInterrupt      = 25,
+      .CPUInterfaceNumber            = 6,
+      .AcpiProcessorUid              = 6,
+      .ProcessorPowerEfficiencyClass = 1
+    },
+    [7] = {
+      .Type                          = EFI_ACPI_6_6_GIC,
+      .Length                        = sizeof (EFI_ACPI_6_6_GIC_STRUCTURE),
+      .PhysicalBaseAddress           = FixedPcdGet64 (PcdGicInterruptInterfaceBase),
+      .GICV                          = FixedPcdGet64 (PcdGicInterruptInterfaceBase) + 0x4000,
+      .GICH                          = FixedPcdGet64 (PcdGicInterruptInterfaceBase) + 0x2000,
+      .Flags                         = EFI_ACPI_6_6_GIC_ENABLED,
+      .MPIDR                         = 0x003,
+      .PerformanceInterruptGsiv      = 0,
+      .VGICMaintenanceInterrupt      = 25,
+      .CPUInterfaceNumber            = 7,
+      .AcpiProcessorUid              = 7,
+      .ProcessorPowerEfficiencyClass = 1
+    }
+  },
+
+  .GicD = {
+    .Type                            = EFI_ACPI_6_6_GICD,
+    .Length                          = sizeof (EFI_ACPI_6_6_GIC_DISTRIBUTOR_STRUCTURE),
+    .PhysicalBaseAddress             = FixedPcdGet64 (PcdGicDistributorBase),
+    .GicVersion                      = EFI_ACPI_6_6_GIC_V2
+  }
+};
+
+VOID *ReferenceAcpiTable = (VOID *)&MadtTable;

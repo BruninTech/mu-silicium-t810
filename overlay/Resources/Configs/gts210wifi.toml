@@ -1,0 +1,9 @@
+[boot_shim]
+requires_kernel_header = true
+
+[uefi_fd]
+base = 0x44000000
+size = 0x300000
+
+[payload]
+type = "raw"

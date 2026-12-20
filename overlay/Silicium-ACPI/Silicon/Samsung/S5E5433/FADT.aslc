@@ -1,0 +1,30 @@
+#include <Library/PcdLib.h>
+
+#include <IndustryStandard/Acpi.h>
+
+//
+// FADT Table (Exynos 5433 / S5E5433)
+// Note: Exynos 5433 has no EL3 PSCI/SMCCC and SCR_EL3.HCE == 0, so a custom
+// EL2 hypervisor trapping PSCI SMCs (not HVC) is required for ACPI OSes.
+//
+EFI_ACPI_6_6_FIXED_ACPI_DESCRIPTION_TABLE FadtTable = {
+  .Header = {
+    .Signature        = EFI_ACPI_6_6_FIXED_ACPI_DESCRIPTION_TABLE_SIGNATURE,
+    .Length           = sizeof (EFI_ACPI_6_6_FIXED_ACPI_DESCRIPTION_TABLE),
+    .Revision         = EFI_ACPI_6_6_FIXED_ACPI_DESCRIPTION_TABLE_REVISION,
+    .OemId            = {'S', 'A', 'M', 'S', 'U', 'N'},
+    .OemTableId       = FixedPcdGet64 (PcdAcpiDefaultOemTableId),
+    .OemRevision      = FixedPcdGet32 (PcdAcpiDefaultOemRevision),
+    .CreatorId        = FixedPcdGet32 (PcdAcpiDefaultCreatorId),
+    .CreatorRevision  = FixedPcdGet32 (PcdAcpiDefaultCreatorRevision)
+  },
+
+  .PreferredPmProfile = EFI_ACPI_6_6_PM_PROFILE_TABLET,
+
+  .Flags              = EFI_ACPI_6_6_HW_REDUCED_ACPI | EFI_ACPI_6_6_LOW_POWER_S0_IDLE_CAPABLE,
+  .ArmBootArch        = EFI_ACPI_6_6_ARM_PSCI_COMPLIANT,
+
+  .HypervisorVendorIdentity = 0x474E55534D4153
+};
+
+VOID *ReferenceAcpiTable = (VOID *)&FadtTable;

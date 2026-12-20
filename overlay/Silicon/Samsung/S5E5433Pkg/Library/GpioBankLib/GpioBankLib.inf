@@ -1,0 +1,14 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = GpioBankLib
+  FILE_GUID                      = 102D6365-FDF0-4FBE-9EFB-8FA4EE3592B1
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = GpioBankLib|DXE_DRIVER
+
+[Sources]
+  GpioBank.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  SamsungPkg/SamsungPkg.dec

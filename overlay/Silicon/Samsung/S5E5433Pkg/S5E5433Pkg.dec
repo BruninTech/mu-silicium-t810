@@ -1,0 +1,8 @@
+[Defines]
+  DEC_SPECIFICATION              = 0x00010005
+  PACKAGE_NAME                   = S5E5433Pkg
+  PACKAGE_GUID                   = 00DB33EB-D08A-4D33-BC3C-9E0226B5F085
+  PACKAGE_VERSION                = 0.1
+
+[Includes]
+  Include

@@ -1,0 +1,44 @@
+##
+#  Copyright (c) 2026, Project Silicium Contributors. All rights reserved.
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = ExynosMctTimerDxe
+  FILE_GUID                      = 55372C21-9B7C-446B-A9E2-3E2C0BE20298
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = TimerInitialize
+
+[Sources]
+  ExynosMctTimerDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  EmbeddedPkg/EmbeddedPkg.dec
+  ArmPkg/ArmPkg.dec
+  SiliciumPkg/SiliciumPkg.dec
+  S5E5433Pkg/S5E5433Pkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  IoLib
+  MemoryMapHelperLib
+  PcdLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+  UefiLib
+
+[Protocols]
+  gEfiTimerArchProtocolGuid
+  gHardwareInterruptProtocolGuid
+
+[FixedPcd]
+  gEmbeddedTokenSpaceGuid.PcdTimerPeriod
+  gSiliciumPkgTokenSpaceGuid.PcdTimerFreqOverwrite
+
+[Depex]
+  gHardwareInterruptProtocolGuid
