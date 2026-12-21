@@ -47,6 +47,9 @@ This repository tracks the clean `overlay/` (45 port files), packaging/sync tool
 | **USB (`DWC3` / `USB Storage` / `Mass Storage` / `FFU`)** | **Deferred** | `PlatformUsbfnLibNull` is active (needs Exynos 5433 `usbphy@15500000` init). |
 | **Touchscreen (`synaptics,rmi4`)** | **Deferred** | Navigate UEFI/rEFInd with physical buttons for now. |
 | **Linux 6.12.114 EFI Stub & Windows on ARM64** | **Next** | Linux needs `CONFIG_EFI=y`, `CONFIG_EFI_STUB=y`, `CONFIG_DMI=y`. WoA64 (Win10 / Win11 ≤ 23H2, ARMv8.0-A) is hardware-feasible with 24 MHz `ErrataPatchesLib`, compiled `DSDT.aml`, MADT GIC interface `4`, and a custom Exynos 5433 EL2 PSCI shim for SMP. |
+| **Cameras, Sensors, Charging/Battery, Audio, Wi-Fi/BT, Haptics, Everything Else** | **Untested / Not Implemented** | Not tested or implemented in UEFI (including cameras, `SM5703` charging/fuel gauge, `WM1814` audio, `BCM4358` Wi-Fi/Bluetooth, IMU/ALS/magnetometer/Hall sensors, touchkeys, haptics, and RTC). |
+
+> **Testing scope:** Only the **Working** items above (UEFI boot/WDT/MCT/GIC, `2048×1536` screen, physical buttons + Home recovery escape hatch, `S2MPS13` SD rails, internal eMMC detection, microSD `SDR50` + FAT32, and `rEFInd 0.14.2`) have been verified on real `SM-T810` hardware. Everything else (cameras, sensors, charging/battery, audio, Wi-Fi/Bluetooth, haptics, touchscreen, USB, Linux EFI boot, Windows on ARM64) is **untested or not yet implemented**.
 
 ---
 
